@@ -1,0 +1,126 @@
+# @iimm/word-excel-unprotect
+
+[![NPM version](https://img.shields.io/npm/v/@iimm/word-excel-unprotect.svg?style=flat)](https://npmjs.com/package/@iimm/word-excel-unprotect)
+[![NPM downloads](http://img.shields.io/npm/dm/@iimm/word-excel-unprotect.svg?style=flat)](https://npmjs.com/package/@iimm/word-excel-unprotect)
+
+## Description
+一个简单的React组件，在纯浏览器环境中解除Word或Excel文件的编辑限制(如果设置了打开文件就需要输入密码则不可以)
+
+a simple React component to unprotect Word or Excel files in pure browser environment. while if the password is required when a file is opened, it cannot be unprotected.
+
+## Preview
+![预览图][figure]
+
+[figure]:data:image/png;base64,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
+
+## Install
+
+```bash
+# pnpm
+$ pnpm add @iimm/word-excel-unprotect
+
+# npm
+$ npm i @iimm/word-excel-unprotect
+
+# yarn
+$ yarn add @iimm/word-excel-unprotect
+```
+
+
+
+## Props
+
+```typescript
+export let wordOrExcelUnprotectTranslations = {
+  reset: {
+    zh: "重置",
+    en: "Reset",
+  },
+  unprotect: {
+    zh: "解除限制",
+    en: "Unprotect",
+  },
+  extentionCheckMsg: {
+    zh: `不是支持的docx或xlsx文件格式,请另存为(直接修改扩展名无效)支持的格式：`,
+    en: `Not a supported docx or xlsx file format, please save as (modifying the extension name directly is invalid) supported formats: `,
+  },
+  magicNumberCheckMsg: {
+    zh: "文件魔数检查：不是有效的docx或xlsx文件",
+    en: "File magic number check: not a valid docx or xlsx file",
+  },
+  xmlCheckMsg: {
+    zh: "文件结构检查：不是有效的docx或xlsx文件",
+    en: "File structure check: not a valid docx or xlsx file",
+  },
+  unknownErrorMsg: {
+    zh: "未知错误",
+    en: "Unknown error",
+  },
+  noEdittingRestrictionMsg: {
+    zh: "原文件没有限制编辑",
+    en: "The original file does not have any editing restrictions",
+  },
+};
+
+interface WordOrExcelUnprotectProps {
+    className?: string;
+  /**
+   * @default 'zh'
+   */
+  lang?: ("zh" | "en") & {};
+  translations?: Record<keyof typeof wordOrExcelUnprotectTranslations, Record<string, string>>;
+  /**
+   * @default 'iimm-'
+   */
+  fileNamePrefix?: string;
+}
+```
+
+## Styles 
+
+```css
+.iimm-unprotect-container {
+  width: 100%;
+  padding: 5px;
+}
+
+.iimm-unprotect-input {
+  padding: 5px;
+}
+
+.iimm-unprotect-error {
+  color: red;
+  font-weight: bold;
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+.iimm-unprotect-reset {
+  margin-left: 5px;
+  margin-right: 5px;
+  background: transparent;
+  border-color: #9254de;
+  border-radius: 5px;
+  min-width: 15px;
+  min-height: 10px;
+  color: #722ed1;
+  cursor: pointer;
+}
+
+.iimm-unprotect-action {
+  margin-left: 5px;
+  margin-right: 5px;
+  background: #1890ff;
+  border-color: #1890ff;
+  border-radius: 5px;
+  min-width: 25px;
+  min-height: 10px;
+  color: white;
+  cursor: pointer;
+}
+
+```
+
+## LICENSE
+
+MIT
